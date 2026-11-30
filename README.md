@@ -71,7 +71,7 @@ suites: the value is read from the keychain and handed to one child process, so
 nothing is echoed and nothing is exported to your shell.
 
 ```sh
-handvault exec qq-mail 2429936596@qq.com --env QPASS -- ./run-tests.sh
+handvault exec qq-mail yc@regrevia.com --env QPASS -- ./run-tests.sh
 ```
 
 `--env` is the convenient form. An environment variable is readable by the same
@@ -80,7 +80,7 @@ that matters use `--fd`, which writes the secret into a pipe the child inherits
 at a fixed descriptor — never in `argv`, never in the environment, never on disk:
 
 ```sh
-handvault exec qq-mail 2429936596@qq.com --fd 7 -- ./run-tests.sh
+handvault exec qq-mail yc@regrevia.com --fd 7 -- ./run-tests.sh
 # inside the script:  read -r QPASS <&7   (or os.read(7, 4096))
 ```
 
